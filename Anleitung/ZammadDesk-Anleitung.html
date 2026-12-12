@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>ZammadDesk 1.0 – Anleitung</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; }
+  h1 { font-size: 24pt; margin: 0 0 4px; color: #1f4e8c; }
+  .sub { color: #666; font-size: 11pt; margin-bottom: 18px; }
+  h2 { font-size: 15pt; color: #1f4e8c; border-bottom: 2px solid #1f4e8c; padding-bottom: 3px; margin-top: 26px; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin: 16px 0 4px; page-break-after: avoid; }
+  p, li { margin: 4px 0; }
+  ol, ul { padding-left: 22px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; page-break-inside: avoid; }
+  th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #eef3fa; }
+  .box { background: #f4f7fb; border-left: 4px solid #1f4e8c; padding: 8px 12px; margin: 10px 0; page-break-inside: avoid; }
+  .warn { background: #fff6e5; border-left: 4px solid #e08a00; }
+  code, kbd { font-family: Consolas, monospace; background: #f0f0f0; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
+  img { max-width: 100%; border: 1px solid #bbb; margin: 8px 0 2px; }
+  .cap { color: #666; font-size: 9pt; margin-bottom: 10px; }
+  .toc li { margin: 2px 0; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>ZammadDesk</h1>
+<div class="sub">Anleitung · Version 1.0 · Dezember 2026</div>
+
+<p>ZammadDesk ist ein Windows-Programm für die Arbeit mit Zammad. Nach dem Start siehst du sofort alle Tickets, die dir zugewiesen sind, sortiert nach Priorität und Status. Status, Priorität, Besitzer, Notizen, Kunde, Skillgruppe und Kategorie änderst du direkt im Programm. Mit einem Klick springst du außerdem in VMS zum Kunden.</p>
+
+<h3>Inhalt</h3>
+<ol class="toc">
+  <li>Voraussetzungen</li>
+  <li>Installation</li>
+  <li>Erste Anmeldung</li>
+  <li>Das Hauptfenster</li>
+  <li>Ein Ticket bearbeiten</li>
+  <li>VMS öffnen</li>
+  <li>Einstellungen</li>
+  <li>Fehlermeldungen</li>
+  <li>Update, Deinstallation und gespeicherte Daten</li>
+</ol>
+
+<h2>1. Voraussetzungen</h2>
+<ul>
+  <li>Windows 10 oder Windows 11</li>
+  <li>Ein Zammad-Konto als Agent</li>
+  <li>Microsoft Edge WebView2 Runtime für die Anmeldung. Sie ist unter Windows 10/11 normalerweise schon installiert.</li>
+  <li>Optional: VMS (FileMaker) für den Knopf „VMS öffnen“</li>
+</ul>
+<p>Eine zusätzliche .NET-Installation ist nicht nötig, alles steckt im Setup.</p>
+
+<h2>2. Installation</h2>
+<ol>
+  <li><b>ZammadDesk-Setup.exe</b> doppelt anklicken.</li>
+  <li>Den Installationsordner prüfen. Standard ist <code>C:\Program Files\ZammadDesk</code>. Über „Durchsuchen …“ kannst du einen anderen Ordner wählen.</li>
+  <li>Auf <b>Installieren</b> klicken.
+    <ul>
+      <li>Liegt der Ordner unter „Programme“, fragt Windows nach Administratorrechten.</li>
+      <li>Für einen eigenen Ordner, zum Beispiel unter Dokumente, sind keine Adminrechte nötig.</li>
+    </ul>
+  </li>
+  <li>Das Setup legt eine Verknüpfung auf dem Desktop und im Startmenü an.</li>
+  <li>Zum Schluss fragt es, ob ZammadDesk gleich gestartet werden soll.</li>
+</ol>
+<div class="box">Jeder Benutzer beginnt mit einem leeren Programm. Anmeldung, Ordner und Einstellungen legt ZammadDesk beim ersten Start für dich persönlich an.</div>
+
+<h2>3. Erste Anmeldung</h2>
+<ol>
+  <li>Im Anmeldefenster die <b>Zammad-Adresse</b> eintragen, also dieselbe Adresse, die du im Browser für Zammad verwendest.</li>
+  <li><b>Anmeldung speichern</b> angehakt lassen, dann musst du dich beim nächsten Start nicht erneut anmelden.</li>
+  <li>Auf <b>🌐 WebLogin</b> klicken. Es öffnet sich die normale Zammad-Anmeldeseite.</li>
+  <li>Wie gewohnt anmelden und <b>„Angemeldet bleiben“</b> anhaken. Das Fenster schließt sich danach von selbst.</li>
+</ol>
+<p>ZammadDesk sieht dein Passwort nie. Alle Änderungen laufen unter deinem Namen und mit deinen Rechten in Zammad.</p>
+<p>„Abmelden“ oben rechts entfernt die gespeicherte Anmeldung von diesem PC.</p>
+
+<h2 class="pb">4. Das Hauptfenster</h2>
+<img src="main.png" alt="Hauptfenster">
+<div class="cap">Hauptfenster mit Beispieldaten</div>
+
+<h3>Übersicht</h3>
+<ul>
+  <li><b>Sortierung nach Priorität:</b> Die Tickets sind nach Priorität gruppiert, von „Priorität 4 – hoch“ bis „Priorität 1 – niedrig“.</li>
+  <li><b>Sortierung innerhalb einer Priorität:</b> zuerst nach Status, in dieser Reihenfolge:
+    <ol>
+      <li>Neu</li>
+      <li>Offen</li>
+      <li>Warten auf Erinnerung</li>
+      <li>Warten auf Kunde</li>
+      <li>Warten auf Schließen</li>
+    </ol>
+    Bei gleichem Status steht die zuletzt geänderte Meldung oben.</li>
+  <li><b>Gruppen einklappen:</b> Ein Klick auf eine Gruppenüberschrift klappt die Gruppe ein oder aus.</li>
+  <li><b>Terminiert:</b> Terminierte Tickets stehen in einem eigenen Block, sortiert nach Termin. Die Überschrift zeigt den nächsten Termin.</li>
+  <li><b>Spalten:</b> Nr., Kunde, Betreff, Status (mit Zeitpunkt) und die letzte Notiz.</li>
+</ul>
+
+<h3>Farben</h3>
+<table>
+  <tr><th>Darstellung</th><th>Bedeutung</th></tr>
+  <tr><td><b>Fett</b></td><td>Priorität 4 (hoch)</td></tr>
+  <tr><td><span style="color:#1f5fbf">Blaue Schrift</span></td><td>Status „Neu“</td></tr>
+  <tr><td><span style="background:#fde2e2">&nbsp;Rot hinterlegt&nbsp;</span></td><td>Erinnerung fällig oder Termin erreicht</td></tr>
+  <tr><td><span style="background:#ffe9cc">&nbsp;Hellorange hinterlegt&nbsp;</span></td><td>Termin ist heute</td></tr>
+</table>
+
+<h3>Bedienung</h3>
+<ul>
+  <li><b>Aktualisieren (F5):</b> Lädt die Tickets neu. ZammadDesk aktualisiert außerdem automatisch alle paar Minuten.</li>
+  <li><b>Suche:</b> Filtert nach Kunde, Betreff, Ticketnummer oder Notiz.</li>
+  <li><b>Ticket öffnen:</b> Doppelklick oder Enter öffnet das Ticket in einem eigenen Tab. Du kannst mehrere Tabs gleichzeitig offen haben.</li>
+  <li><b>Tab schließen:</b> mit ✕, mit der mittleren Maustaste oder mit <kbd>Strg</kbd>+<kbd>W</kbd>.</li>
+  <li><b>Benachrichtigungen:</b> Windows meldet sich, wenn eine Erinnerung fällig ist und kurz bevor ein Termin beginnt. Ein Klick auf die Meldung öffnet das Ticket.</li>
+</ul>
+
+<h3>Eigene Ordner</h3>
+<ul>
+  <li><b>Anlegen:</b> „＋ Neuer Ordner“ legt einen persönlichen Ordner an. Umbenennen und Löschen gehen per Rechtsklick.</li>
+  <li><b>Einsortieren:</b> Tickets mit der Maus auf einen Ordner ziehen oder per Rechtsklick „In Ordner verschieben“ wählen.</li>
+  <li><b>Herausnehmen:</b> Auf „Alle meine Tickets“ ziehen oder per Rechtsklick „Aus Ordner entfernen“.</li>
+  <li><b>„In Ordnern einsortierte ausblenden“:</b> Zeigt in der Übersicht nur Tickets, die noch in keinem Ordner liegen.</li>
+  <li><b>Ordnerleiste:</b> Mit « klappst du sie zu einer schmalen Leiste zusammen, mit » wieder auf.</li>
+  <li><b>Geschlossene Tickets</b> landen automatisch unten in „Geschlossene Tickets“.</li>
+</ul>
+<p>Ordner gibt es nur in ZammadDesk und nur für dich. In Zammad ändern sie nichts.</p>
+
+<h2 class="pb">5. Ein Ticket bearbeiten</h2>
+<img src="ticket.png" alt="Ticketansicht">
+<div class="cap">Ticketansicht mit Verlauf, Kundendaten und Ticket-Einstellungen</div>
+
+<h3>Status</h3>
+<ol>
+  <li>Status oben auswählen.</li>
+  <li>Bei „Warten auf Erinnerung“, „Warten auf Schließen“ und „Terminiert“ erscheint ein Feld für Datum und Uhrzeit. Ein Klick darauf öffnet einen Kalender mit Schnellauswahl, zum Beispiel „In 1 Stunde“ oder „Morgen 09:00“.</li>
+  <li>Auf <b>Speichern</b> klicken.</li>
+</ol>
+<div class="box"><b>Terminiert</b> ist ein Status nur in ZammadDesk.
+  <ul>
+    <li>In Zammad wird das Ticket auf „Warten auf Kunde“ gesetzt.</li>
+    <li>Termin, Datum und Uhrzeit speichert ZammadDesk nur auf deinem PC, für die Erinnerung und die Anzeige.</li>
+    <li>Setzt jemand das Ticket in Zammad auf einen anderen Status, verschwindet der Termin.</li>
+  </ul>
+</div>
+
+<h3>Priorität und Besitzer</h3>
+<ul>
+  <li><b>Priorität:</b> Oben auswählen und mit <b>Speichern</b> übernehmen.</li>
+  <li><b>Besitzer ändern …:</b>
+    <ol>
+      <li>Namen oder Kürzel eintippen.</li>
+      <li>Den Kollegen per Doppelklick oder Enter übernehmen.</li>
+      <li>Einen <b>Grund</b> angeben. Das ist Pflicht.</li>
+    </ol>
+    ZammadDesk schreibt dazu automatisch eine interne Notiz und erwähnt darin den neuen Besitzer. Danach schließt sich der Tab, weil das Ticket nicht mehr bei dir liegt.</li>
+</ul>
+
+<h3>Notizen</h3>
+<ul>
+  <li>Text unten eingeben und <b>Interne Notiz speichern</b> klicken.</li>
+  <li><b>Intern oder öffentlich:</b> Notizen sind standardmäßig intern. Wird „Öffentlich“ angehakt, kann auch der Kunde die Notiz sehen. Vor dem Speichern fragt ZammadDesk deshalb noch einmal nach.</li>
+  <li><b>@@ + Kürzel</b> erwähnt einen Kollegen, zum Beispiel <code>@@mm</code>. Den Kollegen wählst du aus der Liste. Er wird von Zammad benachrichtigt.</li>
+  <li>Interne Notizen sind im Verlauf gelb hinterlegt.</li>
+</ul>
+
+<h3>Text markieren und kopieren</h3>
+<ul>
+  <li><b>Wort markieren:</b> Ein Doppelklick im Verlauf markiert ein Wort, kopieren mit <kbd>Strg</kbd>+<kbd>C</kbd>.</li>
+  <li><b>Nummern kopieren:</b> Ein Doppelklick auf eine Nummer, zum Beispiel <code>#10234</code>, markiert nur die Ziffern und kopiert sie sofort. Ein kurzer Hinweis „… kopiert“ bestätigt das.</li>
+</ul>
+
+<h3>Kunde</h3>
+<ul>
+  <li><b>Kundendaten:</b> Rechts stehen Kundenname, Ansprechpartner, Kundennummer, E-Mail und Telefon.</li>
+  <li><b>Fehlende Angaben:</b> Sie sind markiert. Du kannst sie ergänzen und mit „Kundendaten speichern“ übernehmen. Diese Ergänzungen werden nur auf deinem PC gespeichert.</li>
+  <li><b>Kunde wechseln …:</b> Ordnet dem Ticket einen anderen Kunden aus Zammad zu, zum Beispiel wenn das Ticket intern angelegt wurde. Nach der Bestätigung wird das Ticket in Zammad gespeichert. Name, Kundennummer usw. werden neu geladen.</li>
+</ul>
+
+<h3>Skillgruppe und Kategorie</h3>
+<ul>
+  <li>Im Bereich <b>„Ticket“</b> unten rechts änderst du die <b>Skillgruppe</b> und die <b>Kategorie</b>, jeweils mit „Ändern“.</li>
+  <li>Die Auswahl zeigt nur Werte, die Zammad für dieses Ticket erlaubt.</li>
+</ul>
+<div class="box warn"><b>Pflichtfelder:</b> Ist bei einem Ticket ein Pflichtfeld wie die Kategorie leer, lehnt Zammad jede Änderung ab. ZammadDesk fragt das Feld dann in einem kleinen Fenster ab und speichert die Änderung danach noch einmal. Mit „Abbrechen“ wird nichts gespeichert.</div>
+
+<h2>6. VMS öffnen</h2>
+<p>Der Knopf <b>VMS öffnen</b> neben der Kundennummer öffnet in VMS die Kundenkarte. Er macht dabei dasselbe wie du von Hand:</p>
+<ol>
+  <li>Er holt das VMS-Hauptmenü nach vorne. Läuft VMS noch nicht, startet er es vorher.</li>
+  <li>Er klickt auf „Suchen nach Kundennr.“.</li>
+  <li>Er tippt die Kundennummer in „Referenz-Nr.“ und drückt Enter.</li>
+</ol>
+<p>Die Kundennummer liegt zusätzlich in der Zwischenablage. Klappt etwas nicht, kannst du sie mit <kbd>Strg</kbd>+<kbd>V</kbd> selbst einfügen.</p>
+
+<h3>Einmalige Einrichtung (⚙ → VMS)</h3>
+<ol>
+  <li><b>VMS-Link:</b> <code>fmp://vm-sys3/L_Menü</code></li>
+  <li><b>„vorher Strg+F“</b> ausschalten.</li>
+  <li><b>Klickpunkt:</b>
+    <ol>
+      <li>VMS mit dem Hauptmenü sichtbar lassen.</li>
+      <li>In den Einstellungen auf <b>„Klickpunkt aufnehmen …“</b> klicken und mit „OK“ bestätigen.</li>
+      <li>Innerhalb von 6 Sekunden die Maus über <b>„Suchen nach Kundennr.“</b> im VMS-Hauptmenü halten, nicht klicken.</li>
+    </ol>
+  </li>
+  <li><b>Speichern.</b></li>
+</ol>
+<div class="box">Lädt die Kundensuche bei dir langsamer und die Nummer landet nirgends, setze die <b>Wartezeit</b> auf 2 bis 3 Sekunden hoch.<br>
+Gibt es später ein eigenes FileMaker-Skript zum Öffnen eines Kunden, genügt ein Link mit <code>{0}</code> für die Kundennummer, zum Beispiel <code>fmp://vm-sys3/L_Menü?script=KundeOeffnen&amp;param={0}</code>. Dann ist kein Klickpunkt nötig.</div>
+
+<h2>7. Einstellungen (⚙ oben rechts)</h2>
+<table>
+  <tr><th>Einstellung</th><th>Bedeutung</th></tr>
+  <tr><td>Zammad-Adresse</td><td>Adresse eures Zammad. Nach einer Änderung meldest du dich einmal neu an.</td></tr>
+  <tr><td>Design</td><td>Hell oder dunkel (Darkmode)</td></tr>
+  <tr><td>Datenordner</td><td>Wo deine Anmeldung, Ordner und Einstellungen liegen. Standard ist <code>%AppData%\ZammadDesk</code>. Bei einer Änderung werden die Daten mitkopiert und ZammadDesk startet neu.</td></tr>
+  <tr><td>VMS-Link, Strg+F, Tab-Tasten, Wartezeit, „danach“, Klickpunkt</td><td>Steuern den Knopf „VMS öffnen“, siehe Abschnitt 6.</td></tr>
+</table>
+
+<h2>8. Fehlermeldungen</h2>
+<p>Lehnt Zammad etwas ab, zeigt ZammadDesk die vollständige Meldung mit Anfrage und Antwort von Zammad. Mit <b>„Text kopieren“</b> kannst du sie per E-Mail oder Chat weitergeben. Das hilft bei der Fehlersuche.</p>
+<p>Bei der Kategorie gibt es zusätzlich den Link <b>„Diagnose kopieren“</b>, falls die Auswahl leer bleibt.</p>
+
+<h2>9. Update, Deinstallation und gespeicherte Daten</h2>
+<h3>Update</h3>
+<p>Das neue Setup einfach starten. Es erkennt die vorhandene Installation und aktualisiert sie. Deine Anmeldung, Ordner und Einstellungen bleiben erhalten. ZammadDesk vorher schließen, sonst weist das Setup darauf hin.</p>
+
+<h3>Deinstallation</h3>
+<p>Windows-Einstellungen → Apps → Installierte Apps → <b>ZammadDesk</b> → Deinstallieren. Dabei werden Programm und Verknüpfungen entfernt. Deine persönlichen Daten im Datenordner bleiben liegen. Soll alles weg, lösch den Ordner <code>%AppData%\ZammadDesk</code> von Hand.</p>
+
+<h3>Was wo gespeichert wird</h3>
+<table>
+  <tr><th>In Zammad</th><th>Nur auf deinem PC</th></tr>
+  <tr>
+    <td>Status, Erinnerungszeit, Priorität, Besitzer, Notizen, Kunde, Skillgruppe, Kategorie</td>
+    <td>Anmeldung (verschlüsselt), eigene Ordner, Termine bei „Terminiert“, ergänzte Kundendaten, Fensteraufteilung, Einstellungen</td>
+  </tr>
+</table>
+
+<p style="margin-top:30px;color:#888;font-size:9pt">ZammadDesk 1.0 · VisionmaxX</p>
+</body>
+</html>
